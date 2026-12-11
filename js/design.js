@@ -427,3 +427,50 @@ const footerYear = document.getElementById("footerYear");
 if (footerYear) {
   footerYear.textContent = new Date().getFullYear();
 }
+
+/* =========================================
+   DESIGN CONTACT FORM — WEB3FORMS
+========================================= */
+
+document.addEventListener("DOMContentLoaded", () => {
+  const contactForm = document.querySelector(".contact-form");
+
+  if (!contactForm) return;
+
+  contactForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const button = contactForm.querySelector(".email-submit");
+    const buttonText = button.querySelector("span:first-child");
+
+    const originalText = buttonText.textContent;
+
+    button.disabled = true;
+    buttonText.textContent = "Sending...";
+
+    try {
+      const response = await fetch(
+        "https://api.web3forms.com/submit",
+        {
+          method: "POST",
+          body: new FormData(contactForm),
+        }
+      );
+
+      const result = await response.json();
+
+      if (result.success) {
+        alert("Your message has been sent successfully! 💗");
+        contactForm.reset();
+      } else {
+        alert("Something went wrong. Please try again.");
+      }
+
+    } catch (error) {
+      alert("Connection error. Please try again.");
+    }
+
+    button.disabled = false;
+    buttonText.textContent = originalText;
+  });
+});

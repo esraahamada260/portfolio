@@ -500,3 +500,69 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
 });
+
+const contactForm = document.querySelector(".contact-form");
+
+if (contactForm) {
+  contactForm.addEventListener("submit", async function (e) {
+    e.preventDefault();
+
+    const button = contactForm.querySelector(".contact-submit-btn");
+    const buttonText = button.querySelector("span:first-child");
+
+    button.disabled = true;
+    buttonText.textContent = "Sending...";
+
+    try {
+      const response = await fetch(
+        "https://api.web3forms.com/submit",
+        {
+          method: "POST",
+          body: new FormData(contactForm),
+        }
+      );
+
+      const result = await response.json();
+
+      if (result.success) {
+        alert("Your message has been sent successfully! 💗");
+        contactForm.reset();
+      } else {
+        alert("Something went wrong. Please try again.");
+      }
+    } catch (error) {
+      alert("Connection error. Please try again.");
+    }
+
+    button.disabled = false;
+    buttonText.textContent = "Send Message";
+  });
+}
+
+/* =========================================
+   WHATSAPP CONTACT
+========================================= */
+
+document.addEventListener("DOMContentLoaded", () => {
+  const whatsappButton = document.getElementById("whatsappSendBtn");
+  const whatsappMessage = document.getElementById("whatsappMessage");
+
+  if (!whatsappButton || !whatsappMessage) return;
+
+  whatsappButton.addEventListener("click", () => {
+    const message = whatsappMessage.value.trim();
+
+    if (!message) {
+      alert("Please write your message first! 💗");
+      whatsappMessage.focus();
+      return;
+    }
+
+    const phoneNumber = "201023633165";
+
+    const whatsappURL =
+      `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+
+    window.open(whatsappURL, "_blank");
+  });
+});
