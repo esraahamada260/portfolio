@@ -1,0 +1,109 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-primary);
+    background: var(--bg-main);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    transition:
+        background-color 0.4s ease,
+        color 0.4s ease;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+    background: var(--color-blush);
+    color: var(--color-deep-navy);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+body,
+a,
+button {
+    cursor: default;
+}
+
+a,
+button {
+    cursor: pointer;
+}
+
+/* ========================================
+   ARABIC DIRECTION
+======================================== */
+
+html[dir="rtl"] body {
+    font-family: var(--font-arabic);
+}
+
+html[dir="rtl"] {
+    scroll-padding-top: 90px;
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* =====================================
+   ARABIC LANGUAGE SUPPORT
+===================================== */
+
+html[dir="rtl"] body {
+    font-family: "Cairo", sans-serif;
+}
+
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] h4,
+html[dir="rtl"] button {
+    font-family: "Cairo", sans-serif;
+}
+
+html[dir="ltr"] body {
+    font-family: "DM Sans", sans-serif;
+}
+
+html[dir="ltr"] h1,
+html[dir="ltr"] h2,
+html[dir="ltr"] h3,
+html[dir="ltr"] h4 {
+    font-family: "Playfair Display", serif;
+}

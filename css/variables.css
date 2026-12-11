@@ -1,0 +1,113 @@
+/* ========================================
+   GLOBAL DESIGN TOKENS
+======================================== */
+
+:root {
+    /* BRAND COLORS */
+    --color-cream: #F4F0EB;
+    --color-blush: #D5B0B0;
+    --color-navy: #3B3B5E;
+    --color-deep-navy: #1A1D46;
+
+    --color-white: #FFFFFF;
+    --color-dark: #24243B;
+    --color-muted: #888493;
+
+    --color-blush-light: #EAD4D2;
+    --color-blush-dark: #BC9298;
+    --color-navy-light: #565675;
+
+    /* SEMANTIC COLORS - LIGHT MODE */
+    --bg-main: #F4F0EB;
+    --bg-card: #FBF8F5;
+    --bg-secondary: #EAE5E0;
+    --bg-elevated: #FFFFFF;
+
+    --text-primary: #1A1D46;
+    --text-secondary: #565675;
+    --text-muted: #888493;
+    --text-inverse: #FFFFFF;
+
+    --border-color: rgba(26, 29, 70, 0.12);
+
+    --accent-primary: #3B3B5E;
+    --accent-secondary: #D5B0B0;
+
+    --shadow-soft: 0 15px 45px rgba(59, 59, 94, 0.08);
+    --shadow-card: 0 25px 60px rgba(26, 29, 70, 0.12);
+
+    /* PAGE BACKGROUNDS */
+    --bg-coding: #272945;
+    --bg-design: #E7CFCD;
+
+    /* TYPOGRAPHY */
+    --font-primary: 'DM Sans', sans-serif;
+    --font-display: 'Playfair Display', serif;
+    --font-arabic: 'Cairo', sans-serif;
+
+    /* BORDER RADIUS */
+    --radius-small: 12px;
+    --radius-medium: 20px;
+    --radius-large: 30px;
+    --radius-extra: 40px;
+
+    /* TRANSITIONS */
+    --transition-fast: 0.3s ease;
+    --transition-medium: 0.5s ease;
+    --transition-smooth: 0.8s cubic-bezier(.2,.8,.2,1);
+}
+
+
+/* ========================================
+   GLOBAL DARK THEME
+======================================== */
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+
+    --bg-main: #171725;
+    --bg-card: #222235;
+    --bg-secondary: #2B2B40;
+    --bg-elevated: #303047;
+
+    --text-primary: #F4F0EB;
+    --text-secondary: #D0C7D0;
+    --text-muted: #A49EAD;
+    --text-inverse: #1A1D46;
+
+    --border-color: rgba(234, 212, 210, 0.14);
+
+    --accent-primary: #D5B0B0;
+    --accent-secondary: #BC9298;
+
+    --shadow-soft: 0 15px 45px rgba(0, 0, 0, 0.18);
+    --shadow-card: 0 25px 60px rgba(0, 0, 0, 0.28);
+
+    --bg-coding: #171725;
+    --bg-design: #252131;
+}
+
+
+/* ========================================
+   GLOBAL TRANSITIONS
+======================================== */
+
+html {
+    color-scheme: light;
+}
+
+html,
+body,
+header,
+section,
+footer,
+article,
+button,
+a,
+input,
+textarea {
+    transition:
+        background-color var(--transition-fast),
+        color var(--transition-fast),
+        border-color var(--transition-fast);
+}
